@@ -6,6 +6,9 @@ asdf-plugin-test:
     - apt update && apt install -y git curl bsdmainutils file
     - git clone https://github.com/asdf-vm/asdf.git
     - . asdf/asdf.sh
+    - asdf plugin add kubectl
+    - asdf install kubectl 1.16.7
+    - asdf global kubectl 1.16.7
 
   script:
     - asdf plugin-add kubectx https://gitlab.com/wt0f/asdf-kubectx.git
