@@ -25,7 +25,9 @@ asdf-plugin-test:
     - apt update && apt install -y git curl bsdmainutils file
     - git clone https://github.com/asdf-vm/asdf.git
     - . asdf/asdf.sh
-
+    - asdf plugin add kubectl
+    - asdf install kubectl 1.21.2
+    - asdf local kubectl 1.21.2
   script:
     - asdf plugin-add $PLUGIN_NAME $CI_REPOSITORY_URL
     - asdf list-all $PLUGIN_NAME
