@@ -46,7 +46,9 @@ asdf-plugin-test:
 
 notify_success:
   stage: notify
-  when: on_success
+  rules:
+    - if: '$PUSHOVER_TOKEN'
+      when: on_success
   extends: .pushover_call
   variables:
     priority: -1
@@ -55,7 +57,9 @@ notify_success:
 
 notify_fail:
   stage: notify
-  when: on_failure
+  rules:
+    - if: '$PUSHOVER_TOKEN'
+      when: on_failure
   extends: .pushover_call
   variables:
     priority: 1
