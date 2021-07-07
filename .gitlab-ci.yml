@@ -7,8 +7,9 @@ stages:
 
 variables:
   PLUGIN_NAME: kubectx
-  PLUGIN_EXEC: $PLUGIN_NAME
+  PLUGIN_CHECK: "kubectx --help"
   SHELLCHECK_VERSION: stable
+  KUBECTL_VERSION: "1.21.2"
 
 asdf-plugin-lint:
   stage: lint
@@ -26,12 +27,12 @@ asdf-plugin-test:
     - git clone https://github.com/asdf-vm/asdf.git
     - . asdf/asdf.sh
     - asdf plugin add kubectl
-    - asdf install kubectl 1.21.2
-    - asdf local kubectl 1.21.2
+    - asdf install kubectl $KUBECTL_VERSION
+    - asdf local kubectl $KUBECTL_VERSION
   script:
     - asdf plugin-add $PLUGIN_NAME $CI_REPOSITORY_URL
     - asdf list-all $PLUGIN_NAME
-    - asdf plugin test $PLUGIN_NAME $CI_REPOSITORY_URL --asdf-plugin-gitref $CI_COMMIT_REF_NAME "$PLUGIN_EXEC --help" || exit 1
+    - asdf plugin test $PLUGIN_NAME $CI_REPOSITORY_URL --asdf-plugin-gitref $CI_COMMIT_REF_NAME "$PLUGIN_CHECK" || exit 1
 
 .pushover_call:
   image: curlimages/curl:latest
